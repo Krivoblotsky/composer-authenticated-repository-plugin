@@ -88,7 +88,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface
 
         // Debug: Log the URL being processed
         $this->io->debug(sprintf('<info>Processing URL: %s</info>', $processedUrl));
-        
+
         // Debug: Check if we need auth headers
         $needsAuth = $this->httpDownloader->isNeedAuthHeaders($processedUrl);
         $this->io->debug(sprintf('<info>Needs auth headers: %s</info>', $needsAuth ? 'YES' : 'NO'));
@@ -181,8 +181,6 @@ class Plugin implements PluginInterface, EventSubscriberInterface
                 $this->io,
                 $this->composer->getConfig(),
                 $this->httpDownloader,
-                $repository['owner'],
-                $repository['name'],
             );
 
             $repositoryManager->prependRepository($repository);
@@ -200,7 +198,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface
     }
 
     /**
-     * @return array{username: string, password: string}|null
+     * @return array{0: string, 1: string}|null
      */
     private function getHttpBasicAuth(): ?array
     {

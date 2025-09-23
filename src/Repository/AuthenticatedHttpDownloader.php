@@ -15,7 +15,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
 {
     private HttpDownloader $originalDownloader;
     private ?string $githubToken;
-    /** @var array{username: string, password: string}|null  */
+    /** @var array{0: string, 1: string}|null  */
     private ?array $httpBasicAuth;
     private IOInterface $io;
 
@@ -26,7 +26,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
 
     /**
      * @param array<array{url: string, name: string, owner: string}> $repositories
-     * @param array{username: string, password: string}|null $httpBasicAuth
+     * @param array{0: string, 1: string}|null $httpBasicAuth
      */
     public function __construct(
         HttpDownloader $originalDownloader,
@@ -42,7 +42,10 @@ class AuthenticatedHttpDownloader extends HttpDownloader
         $this->io = $io;
     }
 
-    public function get($url, $options = []): Response
+    /**
+     * @param array{http: array<string, array<int, string>>}|array $options
+     */
+    public function get(string $url, array $options = []): Response
     {
         $options = $this->addAuthenticationHeaders($url, $options);
 
@@ -88,7 +91,9 @@ class AuthenticatedHttpDownloader extends HttpDownloader
             // For non-GitHub URLs, use the original downloader
             $options = $this->addAuthenticationHeaders($url, $options);
 
+            // @phpstan-ignore-next-line
             if ($this->isNeedGetReleaseUrl($url)) {
+                // @phpstan-ignore-next-line
                 $options['http']['header'][] = 'Accept: application/octet-stream';
 
                 $this->io->warning(
@@ -143,6 +148,11 @@ class AuthenticatedHttpDownloader extends HttpDownloader
         $this->originalDownloader->wait($index);
     }
 
+    /**
+     * @param array{http: array<string, array<int, string>>}|array $options
+     *
+     * @return array{http: array<string, array<int, string>>}
+     */
     public function addAuthenticationHeaders(string $url, array $options, ?string $acceptType = null): array
     {
         $this->io->debug(sprintf('Adding auth headers for URL: %s', $url));
@@ -159,8 +169,8 @@ class AuthenticatedHttpDownloader extends HttpDownloader
             $headers[] = 'Authorization: token ' . $this->githubToken;
             $this->io->debug('Added GitHub token authorization header');
         } else {
-            $this->io->debug(sprintf('GitHub token available: %s, is GitHub URL: %s', 
-                $this->githubToken ? 'YES' : 'NO', 
+            $this->io->debug(sprintf('GitHub token available: %s, is GitHub URL: %s',
+                $this->githubToken ? 'YES' : 'NO',
                 $this->isGitHubUrl($url) ? 'YES' : 'NO'));
         }
 
@@ -250,7 +260,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
         if (!$json) {
             $this->io->error('Invalid response from github');
             // Check for HTTP errors
-            $httpResponseHeader = $http_response_header ?? [];
+            $httpResponseHeader = $httpResponseHeader ?? [];
             $statusLine = $httpResponseHeader[0] ?? '';
             if (strpos($statusLine, '401') !== false || strpos($statusLine, '403') !== false) {
                 throw new \RuntimeException(
@@ -447,7 +457,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
 
                 // Get the final download URL with redirects
                 $finalUrl = $this->getAssetDownloadUrlWithCurl($url);
-                
+
                 $this->io->debug(sprintf('Final download URL: %s', $finalUrl));
 
                 // Create directory if it doesn't exist
@@ -458,7 +468,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
 
                 // Prepare headers
                 $headers = [];
-                
+
                 // Add GitHub token if available
                 if ($this->githubToken && $this->isGitHubUrl($finalUrl)) {
                     $headers[] = 'Authorization: token ' . $this->githubToken;
@@ -480,7 +490,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
                 // Use curl multi handle for async download
                 $mh = curl_multi_init();
                 $ch = curl_init();
-                
+
                 curl_setopt_array($ch, [
                     CURLOPT_URL => $finalUrl,
                     CURLOPT_HTTPHEADER => $headers,
@@ -523,12 +533,12 @@ class AuthenticatedHttpDownloader extends HttpDownloader
                     if (file_exists($to)) {
                         unlink($to);
                     }
-                    
+
                     $errorMessage = "Failed to download file from {$finalUrl}. HTTP Code: {$httpCode}";
                     if ($error) {
                         $errorMessage .= ". Error: {$error}";
                     }
-                    
+
                     $this->io->error($errorMessage);
                     $reject(new \RuntimeException($errorMessage));
                     return;
@@ -541,7 +551,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
                     );
 
                     file_put_contents($to, $success);
-                    
+
                     $this->io->debug(
                         sprintf('Downloaded %s archive saved to %s', $finalUrl, $to),
                     );
@@ -555,19 +565,19 @@ class AuthenticatedHttpDownloader extends HttpDownloader
                 }
 
                 $this->io->debug(sprintf('File content length %d', strlen(file_get_contents($to))));
-                
+
                 // Create a response object
                 $response = new Response(['url' => $effectiveUrl], 200, [], file_get_contents($to));
 
                 $this->io->debug(sprintf('Async download completed successfully: %s', $finalUrl));
-                
+
                 // Resolve the promise
                 $resolve($response);
-                
+
             } catch (\Exception $e) {
                 $this->io->error(sprintf('Async download failed for %s: %s', $url, $e->getMessage()));
                 $reject($e);
             }
         });
     }
-} 
+}

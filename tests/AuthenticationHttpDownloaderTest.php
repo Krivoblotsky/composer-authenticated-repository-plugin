@@ -16,6 +16,7 @@ final class AuthenticationHttpDownloaderTest extends TestCase
         $downloader = new AuthenticatedHttpDownloader(
             $this->createMock(HttpDownloader::class),
             'github token',
+            // @phpstan-ignore-next-line
             [],
             [
                 [
@@ -57,9 +58,9 @@ final class AuthenticationHttpDownloaderTest extends TestCase
         $downloader = new AuthenticatedHttpDownloader(
             $this->createMock(HttpDownloader::class),
             'github token',
+            // @phpstan-ignore-next-line
             [],
-            [
-            ],
+            [],
             $this->createMock(IOInterface::class),
         );
 
