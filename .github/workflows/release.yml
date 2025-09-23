@@ -27,6 +27,12 @@ jobs:
         php-version: '8.2'
         extensions: openssl, pdo, sqlite, pdo_sqlite
 
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
     - name: Cache Composer packages
       id: composer-cache
       uses: actions/cache@v3
@@ -39,8 +45,11 @@ jobs:
     - name: Configure auth token
       run: composer config -g -a github-oauth.github.com ${{ secrets.ORG_GH_TOKEN_PACKAGES_RO }}
 
-    - name: Install dependencies
+    - name: Install PHP dependencies
       run: composer install --prefer-dist --no-progress
+
+    - name: Install Node.js dependencies
+      run: npm ci
 
     - name: Release ${{ matrix.component }}
       uses: cycjimmy/semantic-release-action@v4
