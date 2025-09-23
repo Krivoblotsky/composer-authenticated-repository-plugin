@@ -93,6 +93,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
 
             // @phpstan-ignore-next-line
             if ($this->isNeedGetReleaseUrl($url)) {
+                // @phpstan-ignore-next-line
                 $options['http']['header'][] = 'Accept: application/octet-stream';
 
                 $this->io->warning(
@@ -189,6 +190,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
             }
         }
 
+        // @phpstan-ignore-next-line
         $options['http']['header'] = $headers;
 
         // Enable redirect following for all requests

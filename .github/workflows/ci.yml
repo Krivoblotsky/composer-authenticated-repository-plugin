@@ -91,7 +91,7 @@ jobs:
       run: cp phpstan.neon.dist phpstan.neon
 
     - name: Run PHPStan
-      run: ./vendor/bin/phpstan --memory-limit=-1
+      run: ./vendor/bin/phpstan --memory-limit=-1 -c phpstan.neon
 
   phpcs:
     runs-on: ubuntu-latest
