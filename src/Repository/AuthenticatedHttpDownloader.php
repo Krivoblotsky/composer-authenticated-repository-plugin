@@ -43,7 +43,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
     }
 
     /**
-     * @param array{http: array<string, array<int, string>>}|array $options
+     * @param array{http: array<string, array<int, string>>}|array<string, string> $options
      */
     public function get(string $url, array $options = []): Response
     {
@@ -93,7 +93,6 @@ class AuthenticatedHttpDownloader extends HttpDownloader
 
             // @phpstan-ignore-next-line
             if ($this->isNeedGetReleaseUrl($url)) {
-                // @phpstan-ignore-next-line
                 $options['http']['header'][] = 'Accept: application/octet-stream';
 
                 $this->io->warning(
@@ -149,9 +148,9 @@ class AuthenticatedHttpDownloader extends HttpDownloader
     }
 
     /**
-     * @param array{http: array<string, array<int, string>>}|array $options
+     * @param array{http: array<string, array<int, string>>}|array<string, string> $options
      *
-     * @return array{http: array<string, array<int, string>>}
+     * @return array{http: array<string, array<int, string>>}|array<string, string>
      */
     public function addAuthenticationHeaders(string $url, array $options, ?string $acceptType = null): array
     {
