@@ -18,4 +18,3 @@ plugins:
     failComment: false
     labels: false
     releasedLabels: false
-  - path: "semantic-release-export-data"
