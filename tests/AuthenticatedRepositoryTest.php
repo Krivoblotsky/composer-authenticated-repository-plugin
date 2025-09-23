@@ -66,7 +66,7 @@ class AuthenticatedRepositoryTest extends TestCase
         $downloader = new AuthenticatedHttpDownloader(
             $mockDownloader,
             'test-token',
-            ['username', 'password'],
+            ['user', 'pass'],
             [
                 [
                     'url' => 'https://api.github.com',
