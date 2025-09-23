@@ -1,0 +1,7 @@
+/.idea
+/*.iml
+/vendor
+/.*.cache
+/composer.lock
+/coverage.xml
+/var
