@@ -1,0 +1,21 @@
+branches:
+  - name: main
+preset: conventionalcommits
+plugins:
+  - path: "@semantic-release/commit-analyzer"
+  - path: "@semantic-release/release-notes-generator"
+    writerOpts:
+      commitsSort:
+        - subject
+        - scope
+    parserOpts:
+      noteKeywords:
+        - BREAKING CHANGE
+        - BREAKING CHANGES
+        - BREAKING
+  - path: "@semantic-release/github"
+    successComment: false
+    failComment: false
+    labels: false
+    releasedLabels: false
+  - path: "semantic-release-export-data"
