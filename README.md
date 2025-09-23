@@ -74,9 +74,9 @@ Add configuration to composer `extra` section to specify which repositories shou
     "composer-authenticated-plugin": {
       "repositories": [
         {
-          "owner": "MacPaw",
-          "name": "platform-shared-clients",
-          "url": "https://github.com/MacPaw/platform-shared-clients"
+          "owner": "org",
+          "name": "repo-name",
+          "url": "https://github.com/org/repo-name"
         },
         {
           "owner": "my-org",

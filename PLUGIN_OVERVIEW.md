@@ -161,9 +161,9 @@ public function addAuthenticationHeaders(string $url, array $options, ?string $a
         "composer-authenticated-plugin": {
             "repositories": [
                 {
-                    "owner": "MacPaw",
-                    "name": "platform-shared-clients",
-                    "url": "https://github.com/MacPaw/platform-shared-clients"
+                    "owner": "org",
+                    "name": "repo-name",
+                    "url": "https://github.com/org/repo-name"
                 }
             ]
         }
@@ -228,10 +228,10 @@ composer config http-basic.artifacts.company.com username password
 The plugin provides comprehensive debug logging when run with `-vvv`:
 
 ```
-Processing URL: https://api.github.com/repos/MacPaw/platform-shared-clients/releases/assets/275933430
+Processing URL: https://api.github.com/repos/org/repo-name/releases/assets/275933430
 Needs auth headers: YES
 Link supported for get asset download url: YES
-Configured repositories: [{"owner":"MacPaw","name":"platform-shared-clients","url":"https://github.com/MacPaw/platform-shared-clients"}]
+Configured repositories: [{"owner":"org","name":"repo-name","url":"https://github.com/org/repo-name"}]
 Added GitHub token authorization header
 Final headers: ["Authorization: token ghp_xxx","Accept: application/octet-stream"]
 ```

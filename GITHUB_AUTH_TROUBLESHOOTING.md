@@ -4,7 +4,7 @@
 You're getting the following error when trying to download GitHub release assets:
 
 ```
-Could not fetch https://api.github.com/repos/MacPaw/platform-shared-clients/releases/assets/275933687, please review your configured GitHub OAuth token or enter a new one to access private repos
+Could not fetch https://api.github.com/repos/org/repo-name/releases/assets/275933687, please review your configured GitHub OAuth token or enter a new one to access private repos
 ```
 
 ## Root Cause
@@ -58,9 +58,9 @@ Add the repository to your `composer.json`:
         "composer-authenticated-plugin": {
             "repositories": [
                 {
-                    "owner": "MacPaw",
-                    "name": "platform-shared-clients",
-                    "url": "https://github.com/MacPaw/platform-shared-clients"
+                    "owner": "org",
+                    "name": "repo-name",
+                    "url": "https://github.com/org/repo-name"
                 }
             ]
         }
@@ -96,10 +96,10 @@ composer install -vvv
 
 Look for debug output like:
 ```
-Processing URL: https://api.github.com/repos/MacPaw/platform-shared-clients/releases/assets/275933430
+Processing URL: https://api.github.com/repos/org/repo-name/releases/assets/275933430
 Needs auth headers: YES
 Link supported for get asset download url: YES
-Configured repositories: [{"owner":"MacPaw","name":"platform-shared-clients","url":"https://github.com/MacPaw/platform-shared-clients"}]
+Configured repositories: [{"owner":"org","name":"repo-name","url":"https://github.com/org/repo-name"}]
 Added GitHub token authorization header
 ```
 
@@ -156,12 +156,12 @@ Added GitHub token authorization header
 
 2. **Check repository access**:
    ```bash
-   curl -H "Authorization: token YOUR_TOKEN" https://api.github.com/repos/MacPaw/platform-shared-clients
+   curl -H "Authorization: token YOUR_TOKEN" https://api.github.com/repos/org/repo-name
    ```
 
 3. **Check asset access**:
    ```bash
-   curl -H "Authorization: token YOUR_TOKEN" https://api.github.com/repos/MacPaw/platform-shared-clients/releases/assets/275933687
+   curl -H "Authorization: token YOUR_TOKEN" https://api.github.com/repos/org/repo-name/releases/assets/275933687
    ```
 
 4. **Enable debug mode**:
