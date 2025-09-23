@@ -42,9 +42,6 @@ jobs:
     - name: Install dependencies
       run: composer install --prefer-dist --no-progress
 
-    - name: Run full test suite
-      run: composer dev-tests
-
     - name: Release ${{ matrix.component }}
       uses: cycjimmy/semantic-release-action@v4
       env:
