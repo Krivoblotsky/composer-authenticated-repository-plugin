@@ -1,5 +1,7 @@
 # Composer Authenticated Repository Plugin
 
+![Composer Authenticated Repository Plugin](.github/header.png)
+
 A Composer plugin that provides automatic authentication support for GitHub repositories and HTTP basic auth when downloading packages. The plugin intercepts file downloads and adds authentication headers as needed.
 
 ## Features
