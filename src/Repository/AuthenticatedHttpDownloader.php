@@ -491,7 +491,9 @@ class AuthenticatedHttpDownloader extends HttpDownloader
                 $headers[] = 'User-Agent: Composer';
 
                 if ($finalUrl === '') {
-                    throw new \RuntimeException('Empty download URL for GitHub release asset');
+                    throw new \RuntimeException(
+                        'Empty download URL for GitHub release asset (finalUrl=' . var_export($finalUrl, true) . ')'
+                    );
                 }
 
                 // Use curl multi handle for async download
