@@ -370,7 +370,10 @@ class AuthenticatedHttpDownloader extends HttpDownloader
 
         if ($headers && isset($headers['Location'])) {
             // Return the final redirect URL
-            return is_array($headers['Location']) ? end($headers['Location']) : $headers['Location'];
+            $location = is_array($headers['Location']) ? end($headers['Location']) : $headers['Location'];
+            if (is_string($location) && $location !== '') {
+                return $location;
+            }
         }
 
         // Fallback to the original API URL if no redirect is found
@@ -403,7 +406,7 @@ class AuthenticatedHttpDownloader extends HttpDownloader
      */
     public function getAssetDownloadUrlWithCurl(string $apiUrl): string
     {
-        if (!$this->githubToken) {
+        if (!$this->githubToken || $apiUrl === '') {
             return $apiUrl;
         }
 
@@ -486,6 +489,12 @@ class AuthenticatedHttpDownloader extends HttpDownloader
 
                 // Add User-Agent
                 $headers[] = 'User-Agent: Composer';
+
+                if ($finalUrl === '') {
+                    throw new \RuntimeException(
+                        'Empty download URL for GitHub release asset (finalUrl=' . var_export($finalUrl, true) . ')'
+                    );
+                }
 
                 // Use curl multi handle for async download
                 $mh = curl_multi_init();
